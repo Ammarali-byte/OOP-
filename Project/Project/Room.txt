@@ -1,0 +1,13 @@
+1,Standard,10200
+2,Deluxe,20000
+3,Sweet,30000
+4,Standard,10000
+5,Deluxe,15000
+6,Deluxe,15000
+7,Deluxe,15000
+8,Deluxe,15000
+9,Suite,20000
+10,Suite,20000
+11,Standard,10000
+12,Suite,20000
+
