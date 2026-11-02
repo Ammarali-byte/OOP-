@@ -56,5 +56,75 @@ namespace Project.Room
 
             return false;
         }
+        public List<RoomModel> NumericRange(int maximum , int minimum)
+        {
+            List<RoomModel> rooms = repo.GetAll();
+            List<RoomModel> withinRange = new List<RoomModel>();
+            foreach(RoomModel ro in rooms)
+            {
+                if(ro.RoomPrice >= minimum && ro.RoomPrice <= maximum)
+                {
+                    withinRange.Add(ro);
+                }
+            }
+            return withinRange;
+        }
+        public List<RoomModel> Category(string cate)
+        {
+            List<RoomModel> rooms = repo.GetAll();
+            List<RoomModel> matchedRooms = new List<RoomModel>();
+            foreach(RoomModel r in rooms )
+            {
+                bool same = false;
+                if (r.RoomType.Length == cate.Length)
+                {
+                    for (int i = 0; i < r.RoomType.Length; i++)
+                    {
+                        if (r.RoomType[i] == cate[i]||(r.RoomType[i]+ 32) == cate[i] || (r.RoomType[i] - 32) == cate[i])
+                        {
+                            same = true;
+                        }
+                    }
+                }
+                if(same == true )
+                {
+                    matchedRooms.Add(r);
+                }
+                
+            }
+            return matchedRooms;
+        }
+        public List<RoomModel> partialSearch(string ch)
+        {
+            List<RoomModel> rooms = repo.GetAll();
+            List<RoomModel> matchedRooms = new List<RoomModel>();
+            foreach(RoomModel ro in rooms )
+            {
+                for(int i = 0; i < ro.RoomType.Length; i++)
+                {
+                    bool matched = false;
+
+                    for (int j = i+1; j < ch.Length ; j++)
+                    {
+                       
+                        if (ro.RoomType[i] == ch[i] || (ro.RoomType[i] -32) == ch[i])
+                        {
+                            matched = true;
+                        }
+                        else
+                        {
+                            matched = false;
+                        }
+
+                    }
+                    if(matched)
+                    {
+                        matchedRooms.Add(ro);
+                    }
+                }
+                
+            }
+            return matchedRooms;
+        }
     }
 }

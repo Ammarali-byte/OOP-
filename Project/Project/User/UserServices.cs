@@ -10,15 +10,12 @@ namespace Project.User
     internal class UserServices
     {
         UserRepository repo = new UserRepository();
-      
-           
         public bool SaveUser(UserModel user)
         {
             if (!CheckUser(user))
             {
                 repo.SaveUser(user);
                 return true;
-               
             }
             return false;
         }
@@ -39,7 +36,7 @@ namespace Project.User
             List<UserModel> users = repo.GetUsers();
             foreach (UserModel u in users)
             {
-                if (u.Name == newuser.Name && u.Password == newuser.Password)
+                if (u.Name == newuser.Name && u.Password == newuser.Password || u.Cnic == newuser.Cnic)
                 {
                     return true;
                 }

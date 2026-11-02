@@ -36,7 +36,7 @@ namespace Project.User
             {
                 if (!File.Exists(Path))
                 {
-                    return users;   // empty list, no crash
+                    return users;   // empty list, for project to handle for not to crash
                 }
                 string[] record = File.ReadAllLines(Path);
                 foreach(String r in record)

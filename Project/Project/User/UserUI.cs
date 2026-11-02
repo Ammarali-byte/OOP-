@@ -15,19 +15,19 @@ namespace Project.User
             String Name = Console.ReadLine();
             Console.WriteLine("Enter your Cnic ");
             string Cnic = Console.ReadLine();
-            if (!IsCnicValid(Cnic))
+            while (!IsCnicValid(Cnic))
             {
-                Console.WriteLine("Cnic is not Valid");
-                return;
+                Console.WriteLine("Enter your Valid Cnic ");
+                Cnic = Console.ReadLine();
             }
             Console.WriteLine("Enter your email ");
             string email = Console.ReadLine();
-            Console.WriteLine("Enter your phone ");
+            Console.WriteLine("Enter your phone NO ");
             string phone = Console.ReadLine();
-            if (!IsPhoneValid(phone))
+            while (!IsPhoneValid(phone))
             {
-                Console.WriteLine("Phone No is not Valid");
-                return;
+                Console.WriteLine("Enter your phone No in valid format ");
+                phone = Console.ReadLine();
             }
             Console.WriteLine("Enter your address ");
             string address = Console.ReadLine();
@@ -58,7 +58,7 @@ namespace Project.User
             }
             else
             {
-                Console.WriteLine("User Not Added ");
+                Console.WriteLine("User Not Added Check you crediantials and try again ");
             }
         }
         public void GetAllUsers()
