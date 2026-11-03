@@ -23,6 +23,10 @@ namespace uams
             this.creditHours = creditHours;
             this.subjectfee = subjectfee;
         }
+        public Subject()
+        {
+
+        }
     }
 
     class Student
