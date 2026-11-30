@@ -1,0 +1,18 @@
+﻿using example1.studentUI;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace example1
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            StudentUI student = new StudentUI();
+            student.Run();
+        }
+    }
+}
